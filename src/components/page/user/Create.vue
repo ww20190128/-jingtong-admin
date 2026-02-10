@@ -15,10 +15,20 @@
         :model="editForm"
         :rules="editRules"
       >
-        <el-form-item label="账号:">
+        <el-form-item label="姓名:">
           <el-input v-model="editForm.userName" maxlength="20" clearable></el-input>
         </el-form-item>
-        <el-form-item label="有效时间:">
+        <el-form-item label="手机号:">
+          <el-input v-model="editForm.phone" maxlength="20" clearable></el-input>
+        </el-form-item>
+        <el-form-item label="性别:">
+          <el-select v-model="editForm.type" placeholder="性别类型">
+            <el-option key="0" label="未知" value="0"></el-option>
+            <el-option key="1" label="男" value="1"></el-option>
+            <el-option key="2" label="女" value="2"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="出生日期:">
           <div>
             <el-date-picker
               v-model="effectiveTime"
@@ -30,31 +40,24 @@
             ></el-date-picker>
           </div>
         </el-form-item>
-        <el-form-item label="手机号:">
-          <el-input v-model="editForm.phone" maxlength="20" clearable></el-input>
-        </el-form-item>
 
-        <el-form-item label="头像:" v-if="false">
-          <image-cut class="imageCut" :initImg="currentUser.user.icon" v-on:cropImg="cropImg"></image-cut>
-        </el-form-item>
-        <el-form-item label="密码:">
-          <el-input v-model="editForm.password" maxlength="20" clearable></el-input>
-        </el-form-item>
-        <el-form-item label="账号类型:">
+        <el-form-item label="卡类型:">
           <el-select v-model="editForm.type" placeholder="账号类型">
             <el-option key="0" label="特邀推广" value="0"></el-option>
             <el-option key="1" label="管理员" value="1"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="绑定分享用户:">
-          <el-select filterable clearable multiple v-model="editForm.shareUserIds" placeholder="请选择绑定的分享用户">
-            <el-option
-              v-for="item in selectItems.option_userList"
-              :key="item.userId"
-              :label="item.userName"
-              :value="item.userId"
-            ></el-option>
-          </el-select>
+        <el-form-item label="到期时间:">
+          <div>
+            <el-date-picker
+              v-model="effectiveTime"
+              type="datetimerange"
+              range-separator="至"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              :picker-options="pickerOptions"
+            ></el-date-picker>
+          </div>
         </el-form-item>
       </el-form>
 

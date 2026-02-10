@@ -6,182 +6,7 @@
       </el-breadcrumb>
     </div>
     <!-- 内容 -->
-    <div class="container" v-if="user && user.userId">
-      <!-- 编辑按钮 -->
-      <el-tooltip effect="dark" content="点击进入编辑状态" placement="top">
-        <div class="edit-btn" @click="showEdit()">
-          <i class="el-icon-edit" :class="{ editVisible: editVisible }"></i
-          ><span :class="{ editVisible: editVisible }">{{
-            editVisible
-              ? '当前处于编辑状态，如确定修改，请点击下方“保存”按钮'
-              : '如需修改，请点击右边按钮，进入编辑状态'
-          }}</span>
-        </div>
-      </el-tooltip>
-
-      <el-form
-        class="user-info"
-        label-position="left"
-        label-width="150px"
-        ref="editForm"
-        :model="editForm"
-        :rules="editRules"
-      >
-        <el-form-item label="账号:">
-          <el-input
-            v-model="editForm.userName"
-            maxlength="20"
-            v-if="editVisible && user.appId != 1"
-            clearable
-          ></el-input>
-          <p v-else v-text="user.userName"></p>
-        </el-form-item>
-        <el-form-item label="有效时间:" v-if="user.appId != 1 && user.startTime">
-          <div v-if="editVisible && user.userId != currentUser.userId">
-            <el-date-picker
-              v-model="effectiveTime"
-              type="datetimerange"
-              range-separator="至"
-              start-placeholder="开始日期"
-              end-placeholder="结束日期"
-            ></el-date-picker>
-          </div>
-          <div v-else>
-            <span class="startTime" v-text="timeStr(user.startTime)"></span>至
-            <span class="endTime" v-text="timeStr(user.endTime)"></span>
-          </div>
-        </el-form-item>
-        <el-form-item label="手机号:">
-          <el-input v-model="editForm.phone" maxlength="20" v-if="editVisible && false" clearable></el-input>
-          <p v-else v-text="user.phone"></p>
-        </el-form-item>
-        <el-form-item label="绑定的分享账号:">
-          <div v-if="user.shareUsers && user.shareUsers.length > 0">
-            <el-select
-              v-if="editVisible"
-              filterable
-              clearable
-              multiple
-              v-model="editForm.shareUserIds"
-              placeholder="请选择绑定的分享用户"
-            >
-              <el-option
-                v-for="item in selectItems.option_userList"
-                :key="item.userId"
-                :label="item.userName"
-                :value="item.userId"
-              ></el-option>
-            </el-select>
-            <p v-else>
-              <el-tag
-                v-for="item in user.shareUsers"
-                :key="item.id"
-                :label="item.userName"
-                :value="item.userId"
-                type="success"
-                disable-transitions
-                >{{ item.userName }}
-              </el-tag>
-            </p>
-          </div>
-          <div v-else>
-            <div v-if="editVisible">
-              <el-select
-                filterable
-                clearable
-                multiple
-                v-model="editForm.shareUserIds"
-                placeholder="请选择绑定的分享用户"
-              >
-                <el-option
-                  v-for="item in selectItems.option_userList"
-                  :key="item.userId"
-                  :label="item.userName"
-                  :value="item.userId"
-                ></el-option>
-              </el-select>
-            </div>
-            <div v-else>没有绑定分享用户，请绑定</div>
-          </div>
-        </el-form-item>
-
-        <el-form-item label="头像:" v-if="false">
-          <image-cut
-            v-if="editVisible"
-            class="imageCut"
-            :initImg="currentUser.user.icon"
-            v-on:cropImg="cropImg"
-          ></image-cut>
-          <img v-else :src="currentUser.user.icon" class="avator" alt />
-        </el-form-item>
-        <el-form-item label="密码:" v-if="editVisible || user.userId == currentUser.userId">
-          <el-input v-model="editForm.password" type="password" maxlength="20" v-if="editVisible" clearable></el-input>
-          <p v-else-if="user.userId == currentUser.userId">*****</p>
-        </el-form-item>
-
-        <el-form-item label="状态:">
-          <template>
-            <el-switch
-              v-if="editVisible && user.userId != currentUser.userId"
-              style="display: block"
-              v-model="editForm.status"
-              active-color="#13ce66"
-              inactive-color="#ff4949"
-              :active-text="editForm.status == 0 ? '正常' : '禁用'"
-              active-value="0"
-              inactive-value="1"
-            ></el-switch>
-            <div v-else>
-              <el-tag v-show="user.status == 0" type="success" disable-transitions>正常</el-tag>
-              <el-tag v-show="user.status == 1" type="warning" disable-transitions>禁用</el-tag>
-            </div>
-          </template>
-        </el-form-item>
-        <el-form-item label="创建时间:" v-if="user.appId != 1 && user.createTime">
-          <p v-text="timeStr(user.createTime)"></p>
-        </el-form-item>
-        <el-form-item label="创建者" v-if="user.appId != 1">
-          <p v-if="user.createUserInfo && user.createUserInfo.userName">
-            {{ user.createUserInfo.userName }}
-          </p>
-          <p v-else>系统</p>
-        </el-form-item>
-      </el-form>
-      <div class="user-info" v-if="user.userId == currentUser.userId && false">
-        <p>
-          最近登录的设备信息(<span class="red">如发现非本人登录请点击限制登录</span>
-          )
-        </p>
-        <el-table
-          :data="loginList"
-          id="tableList"
-          :border="true"
-          class="common-table-wrapper login-table"
-          ref="multipleTable"
-          row-key="id"
-          :row-class-name="tableRowClassName"
-          max-height="400"
-        >
-          <el-table-column align="left" prop="os" label="登录设备">
-            <template slot-scope="scope">
-              <span> {{ scope.row.os }} 的{{ scope.row.browser }} </span>
-            </template></el-table-column
-          >
-          <el-table-column align="center" prop="address" label="登录地点"></el-table-column>
-          <el-table-column align="center" prop="loginTime" label="最近登录时间" width="160">
-            <template slot-scope="scope"><span v-text="timeStr(scope.row.loginTime)"> </span> </template>
-          </el-table-column>
-          <el-table-column align="center" label="操作" width="80">
-            <template slot-scope="scope">
-              <el-button type="danger" plain v-if="scope.row.forbid == 1" @click="operate(scope.row.id)"
-                >解禁</el-button
-              >
-              <el-button type="warning" plain v-else @click="operate(scope.row.id)">限制</el-button>
-            </template>
-          </el-table-column>
-        </el-table>
-      </div>
-
+    <div class="container">
       <div class="common-footer" v-if="editVisible">
         <el-button @click="editVisible = false">取 消</el-button>
         <el-button type="danger" @click="saveEdit('editForm')">保存</el-button>
@@ -243,20 +68,14 @@ export default {
     }
   },
   computed: {
-    ...mapGetters(['currentUser', 'selectItems']),
-    // 用户id
-    userId() {
-      return this.$route.query.userId || 0
-    }
+    ...mapGetters(['currentUser', 'selectItems'])
   },
   mounted() {
-    let userId = this.userId != 0 ? this.userId : this.currentUser.userId
-    this.getUserInfo(userId)
+    this.getUserInfo()
   },
   created() {},
   activated() {
-    let userId = this.userId != 0 ? this.userId : this.currentUser.userId
-    this.getUserInfo(userId)
+    this.getUserInfo()
     this.editVisible = false
   },
   methods: {
@@ -265,21 +84,14 @@ export default {
       this.privilegeCheckList = checkList
     },
     // 获取用户信息
-    getUserInfo(userId) {
+    getUserInfo() {
       var self = this
-      common.request({
-        op: 'BackstageUser.userInfo',
-        param: {
-          userId: userId,
-          loginKey: self.currentUser.loginKey
-        },
+      common.JTApi({
+        api: 'getinfo',
+        type: 'GET',
+        param: {},
         success(data) {
-          self.user = data.user
-          self.privilegeTree = data.privilegeTree
-          let _startTime = new Date(data.user.startTime * 1000)
-          let _endTime = new Date(data.user.endTime * 1000)
-          self.effectiveTime = [_startTime, _endTime]
-          self.loginList = data.loginLogList
+          self.$store.dispatch('setCurrentUser', data)
         },
         error(errorCode) {
           self.$message({

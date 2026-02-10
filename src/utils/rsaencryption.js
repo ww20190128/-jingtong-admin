@@ -57,7 +57,7 @@ export default class RSAEncryption {
       const encryptedArray = new Uint8Array(encryptedData)
       return this.arrayBufferToBase64(encryptedArray)
     } catch (error) {
-      console.error('加密失败：', error)
+      console.error('加密失败11：', error)
       return ''
     }
   }

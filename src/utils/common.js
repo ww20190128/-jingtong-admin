@@ -234,7 +234,7 @@ export default {
   },
 
   /**
-   * 网络请求
+   * 睛瞳 网络请求
    * @param payload 请求配置, 详细参数见 commonApi
    * @param isShowLoading 是否显示加载样式
    */
@@ -269,10 +269,14 @@ export default {
     const _config = {
       timeout: payload.timeout || config.timeout || 20000
     }
-    const token = this.store.get('token')
-    if (token) {
+    // 获取登录信息
+    const loginToken = self.store.get('loginToken') || {}
+
+    console.log("xxxx", loginToken);
+    
+    if (loginToken && loginToken.token) {
       _config['headers'] = {
-        Authorization: token.includes('Bearer') ? token : 'Bearer ' + token
+        Authorization: loginToken.token.includes('Bearer') ? loginToken.token : 'Bearer ' + loginToken.token
       }
     }
 

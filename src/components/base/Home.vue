@@ -45,14 +45,11 @@
 
       init() {
         // 获取各类下拉选项，用于题库
-        this.getSelectItem()
-        
-        // 获取用户权限信息
-        this.getPrivileges()
+        // this.getSelectItem()
 
         // 获取未读消息，并定时刷新
-        this.getUnreadList()
-        this.syncUnreadList()
+        // this.getUnreadList()
+        // this.syncUnreadList()
 
         // 获取对应业务后台的老师信息，用于课件系统
         // this.getTeacherInfo()
@@ -92,7 +89,7 @@
       // 引用 vuex 中的公共 actions，方便调用
       ...mapActions([
         "getSelectItem",
-        "getPrivileges",
+        
         "getUnreadList",
       ])
     },

@@ -1,9 +1,9 @@
 <template>
-  <!-- 资讯 -->
+  <!-- 代理 -->
   <div class="news-list-wrap">
     <div class="crumbs">
       <el-breadcrumb separator="/">
-        <el-breadcrumb-item> <i class="el-icon-lx-apps"></i> 资讯列表 </el-breadcrumb-item>
+        <el-breadcrumb-item> <i class="el-icon-lx-apps"></i> 代理列表 </el-breadcrumb-item>
       </el-breadcrumb>
     </div>
     <!-- 内容 -->
@@ -24,7 +24,7 @@
         ref="multipleTable"
       >
         <el-table-column align="center" prop="id" label="ID" width="90" sortable></el-table-column>
-        <el-table-column align="center" label="封面" sortable prop="coverURL">
+        <el-table-column align="center" label="商铺名字" sortable prop="coverURL">
           <template slot-scope="scope">
             <el-image :src="scope.row.coverURL" fit="fill">
               <div slot="error" class="image-slot">
@@ -33,23 +33,32 @@
             </el-image>
           </template>
         </el-table-column>
-        <el-table-column align="center" label="标题" sortable prop="title"></el-table-column>
-        <el-table-column align="center" label="来源" sortable prop="source"></el-table-column>
-        <el-table-column :resizable="false" align="center" label="创建人" sortable prop="userName">
+        <el-table-column align="center" label="账号" sortable prop="title"></el-table-column>
+        <el-table-column align="center" label="分成比例" sortable prop="source"></el-table-column>
+        <el-table-column :resizable="false" align="center" label="余额" sortable prop="userName">
           <template slot-scope="scope">
             <span v-text="scope.row.userInfo ? scope.row.userInfo.userName : '系统'"></span>
           </template>
         </el-table-column>
-        <el-table-column width="170" prop="createTime" :formatter="timeStr" label="创建时间" sortable></el-table-column>
-        <el-table-column width="170" prop="updateTime" :formatter="timeStr" label="修改时间" sortable></el-table-column>
+        <el-table-column
+          width="170"
+          prop="createTime"
+          :formatter="timeStr"
+          label="体验账号数量"
+          sortable
+        ></el-table-column>
+        <el-table-column width="170" prop="updateTime" :formatter="timeStr" label="备注" sortable></el-table-column>
+        <el-table-column width="170" prop="updateTime" :formatter="timeStr" label="注册时间" sortable></el-table-column>
+        <el-table-column width="170" prop="updateTime" :formatter="timeStr" label="状态" sortable></el-table-column>
+
         <!-- 操作 -->
         <el-table-column label="操作" width="80" align="center">
           <template slot-scope="scope">
             <el-button class="op-btn" type="primary" plain size="mini" @click="gotoCreate(scope.row.id)"
-              >编辑
+              >充值
             </el-button>
             <el-button class="op-btn" size="mini" plain type="danger" @click="showDelete(scope.$index, scope.row)"
-              >删除
+              >修改密码
             </el-button>
           </template>
         </el-table-column>

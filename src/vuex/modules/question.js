@@ -19,6 +19,7 @@ const actions = {
   // 获取下拉选项
   getSelectItem(context) {
     let info = common.store.get('loginUser')
+    return
     common.request(
       {
         op: 'Backstage.getSelectItems',

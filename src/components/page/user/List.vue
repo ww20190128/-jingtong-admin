@@ -83,63 +83,15 @@
         :border="true"
         class="common-table-wrapper"
         ref="multipleTable"
-        row-key="userId"
+        row-key="id"
       >
-        <el-table-column align="center" prop="userId" label="账号ID" width="90" sortable></el-table-column>
-        <el-table-column align="center" prop="userName" label="账号" width="90"></el-table-column>
-        <el-table-column align="center" prop="phone" label="注册时间" width="110"></el-table-column>
-        <el-table-column align="center" prop="phone" label="到期时间" width="110"></el-table-column>
-        <el-table-column align="center" prop="phone" label="代理" width="110"></el-table-column>
-        <el-table-column align="center" prop="phone" label="卡类型" width="110"></el-table-column>
+        <el-table-column align="center" prop="id" label="账号ID" width="90" sortable></el-table-column>
+        <el-table-column align="center" prop="account" label="账号" width="90"></el-table-column>
+        <el-table-column align="center" prop="createdAt" label="注册时间" width="110"></el-table-column>
+        <el-table-column align="center" prop="doctorBindAt" label="到期时间" width="110"></el-table-column>
+        <el-table-column align="center" prop="username" label="代理" width="110"></el-table-column>
+        <el-table-column align="center" prop="typeId" label="卡类型" width="110"></el-table-column>
 
-        <el-table-column align="center" prop="phone" label="绑定的分享账号" width="300">
-          <template slot-scope="scope">
-            <div v-for="item in scope.row.shareUsers">
-              <el-tag size="mini" class="common-column-tag" effect="plain" type="success">{{ item.userName }}</el-tag>
-            </div>
-          </template>
-        </el-table-column>
-        <el-table-column align="center" label="账号类型" width="120">
-          <template slot-scope="scope">
-            <el-tag v-show="scope.row.type == 0" type="success" disable-transitions>特邀推广</el-tag>
-            <el-tag v-show="scope.row.type == 666" type="primary" disable-transitions>超级管理员</el-tag>
-            <el-tag v-show="scope.row.type == 1" type="primary" disable-transitions>管理员</el-tag>
-          </template>
-        </el-table-column>
-
-        <el-table-column
-          align="center"
-          prop="status"
-          width="70"
-          label="状态"
-          :filters="[
-            { text: '正常', value: 0 },
-            { text: '封禁', value: 2 }
-          ]"
-          :filter-method="filterStatus"
-          filter-placement="bottom-end"
-        >
-          <template slot-scope="scope">
-            <el-tag v-show="scope.row.status == 0" type="success" disable-transitions>正常</el-tag>
-            <el-tag v-show="scope.row.status == 1" type="info" disable-transitions>封禁</el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column align="center" label="创建者" width="90">
-          <template slot-scope="scope">
-            <span>
-              {{ (scope.row.createUserInfo && scope.row.createUserInfo.userName) || '系统' }}
-            </span>
-          </template>
-        </el-table-column>
-        <el-table-column
-          prop="lastLoginTime"
-          width="160"
-          :formatter="timeStr"
-          label="最近登录时间"
-          align="center"
-          sortable
-        ></el-table-column>
-        <el-table-column prop="createTime" width="160" :formatter="timeStr" label="创建时间" sortable></el-table-column>
         <!-- 操作 -->
         <el-table-column label="操作" width="80" align="center" v-if="currentUser.user.type != 0">
           <template slot-scope="scope">
@@ -154,7 +106,12 @@
             </el-button>
             <el-button
               class="op-btn"
-              v-if="scope.row.type != 666 && scope.row.userId != currentUser.user.userId && scope.row.userId && (currentUser.user.type == 666 || currentUser.user.type == 1)"
+              v-if="
+                scope.row.type != 666 &&
+                scope.row.userId != currentUser.user.userId &&
+                scope.row.userId &&
+                (currentUser.user.type == 666 || currentUser.user.type == 1)
+              "
               size="mini"
               plain
               type="danger"
@@ -163,7 +120,12 @@
             </el-button>
             <el-button
               class="op-btn"
-              v-if="scope.row.type != 666 && scope.row.userId != currentUser.user.userId && scope.row.userId && (currentUser.user.type == 666 || currentUser.user.type == 1)"
+              v-if="
+                scope.row.type != 666 &&
+                scope.row.userId != currentUser.user.userId &&
+                scope.row.userId &&
+                (currentUser.user.type == 666 || currentUser.user.type == 1)
+              "
               size="mini"
               plain
               type="danger"
@@ -172,7 +134,12 @@
             </el-button>
             <el-button
               class="op-btn"
-              v-if="scope.row.type != 666 && scope.row.userId != currentUser.user.userId && scope.row.userId && (currentUser.user.type == 666 || currentUser.user.type == 1)"
+              v-if="
+                scope.row.type != 666 &&
+                scope.row.userId != currentUser.user.userId &&
+                scope.row.userId &&
+                (currentUser.user.type == 666 || currentUser.user.type == 1)
+              "
               size="mini"
               plain
               type="danger"
@@ -288,20 +255,12 @@ export default {
     // 获取账号列表
     getDatas() {
       const self = this
-      common.request({
-        op: 'BackstageUser.getUsers',
+      common.JTApi({
+        api: 'agent/list',
+        type: 'GET',
         param: {
-          searchUserName: this.searchUserName,
-          pageNum: this.currentPage, // 页码
-          pageLimit: this.limitNum, // 每页数量限制
-          sortType: this.sortType, // 排序类型
-          sortOrder: this.sortOrder, // 次序 1 由大到小 2 由小到大
-          loginKey: this.currentUser.loginKey,
-          userId: this.currentUser.userId,
-          searchShareUserId: this.searchShareUserId,
-          searchUserIds: this.searchUserIds,
-          searchPhone: this.searchPhone,
-          searchPrivilege: this.searchPrivilege
+          pageIndex: this.currentPage, // 页码
+          pageSize: this.limitNum // 每页数量限制
         },
         success(data) {
           self.dataList = data.list // 列表

@@ -11,6 +11,7 @@ const state = {
   },
   unread: '', // 未读消息
   forbidInfo: {}, // 登录信息
+  loginToken: {}, // 用户token
 }
 
 const mutations = {
@@ -22,7 +23,10 @@ const mutations = {
   setForbidInfo(state, data) {
     state.forbidInfo = data
   },
-
+  //用户token
+  setUserToken(state, data) {
+    state.loginToken = data
+  }
 }
 const actions = {
   // 重置登录信息
@@ -43,7 +47,7 @@ const actions = {
           showControl: {}, // 控制显示
           opControl: {} // 控制操作
         }
-     
+
         if (staticPrivileges.length > 0) {
           staticPrivileges.forEach(item => {
             if (item.type == 1) {
@@ -91,6 +95,11 @@ const actions = {
       context.getters.currentUser.staticPrivileges = loginUser.staticPrivileges
       context.getters.currentUser.userPrivileges = loginUser.userPrivileges
     }
+  },
+
+  // 重新设置用户的登录信息
+  setUserToken(context, token) {
+    common.store.set('token', token)
   },
 
   // 重新设置用户登录key
@@ -200,7 +209,7 @@ const getters = {
     }
   },
   unread: state => state.unread,
-  forbidInfo: state => state.forbidInfo,
+  forbidInfo: state => state.forbidInfo
 }
 
 export default {
