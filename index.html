@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="pragram" content="no-cache">
+    <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+    <title>因火AI-管理系统</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
+    <link rel="stylesheet" href="http://at.alicdn.com/t/font_830376_qzecyukz0s.css">
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        showProcessingMessages: false, //关闭js加载过程信息
+        messageStyle: "none", //不显示信息
+        tex2jax: {
+          inlineMath: [["<formula>", "</formula>"]], //行内公式选择符
+          ignoreClass: "el-table"
+        },
+        "HTML-CSS": {
+          availableFonts: ["STIX", "TeX"], //可选字体
+          showMathMenu: false, //关闭右击菜单显示
+          linebreaks: { automatic: true }, // 自动换行
+        },
+      });
+    </script>
+</head>
+
+<body>
+    <div id="app"></div>
+</body>
+<script src="static/js/jq.min.js"></script>
+<script src="static/js/FileSaver.js"></script>
+<script src="static/js/jquery.wordexport.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        let fontSize = window.innerWidth / 10;
+        fontSize = fontSize > 50 ? 50 : fontSize;
+        const html = document.querySelector("html");
+        html.style.fontSize = fontSize + "px";
+    });
+
+</script>
+
+</html>

@@ -1,0 +1,21 @@
+# 表示为最顶层的配置文件，不会再向上查找
+root = true
+
+[*]
+# 字符集
+charset=utf-8
+# 换行符
+end_of_line=lf
+# 缩进风格
+indent_style=space
+# 缩进大小
+indent_size=2
+# 是否在文件的最后插入一个空行
+insert_final_newline=true
+# 是否删除行尾的空格
+trim_trailing_whitespace=true
+# 强制在指定的字符数之后进行强制换行
+max_line_length=120
+
+[*.md]
+trim_trailing_whitespace=false
